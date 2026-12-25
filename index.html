@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文獻綜述整合｜石頭哥工具箱</title><meta name="description" content="把多篇精讀卡整理成概念矩陣與論證大綱，找出有證據支持的研究缺口。">
+<style>:root{--c:#9c1c32}
+*{box-sizing:border-box;min-width:0}
+:root{--line:#dcdedb;--ink:#202522;--muted:#535d59;--wash:color-mix(in srgb,var(--c) 5%,white);--serif:Georgia,"Noto Serif TC","Songti TC","PMingLiU",serif;scroll-padding-top:24px}
+body{margin:0;color:var(--ink);font:16px/1.8 "PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-wrap:anywhere}
+a{color:var(--c);text-underline-offset:.28em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+button,input{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+:focus-visible{outline:3px solid #c67e0d;outline-offset:4px}
+.wrap{width:min(1120px,89%);margin:auto}
+.mast,.brand,.flex,.btn,.foot,.prompt-head,summary,.hero,.line,.quick{display:flex;align-items:center;gap:16px}
+.mast,.foot,.prompt-head,.line{justify-content:space-between}
+.mast{padding:15px 0;border-bottom:1px solid var(--line)}
+.mast a,.btn,.foot a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.mast a{color:var(--ink);font-weight:700}.mast a:hover,.foot a:hover{color:var(--c);text-decoration:underline}
+.brand{font-size:19px;letter-spacing:.06em;gap:10px}.brand svg{color:var(--c);width:38px}
+.meta,.eyebrow,.num,.figlabel{font:600 13px/1.4 Consolas,monospace;letter-spacing:.1em;color:var(--c)}
+.eyebrow{display:flex;align-items:center;gap:13px;margin-bottom:20px;font-size:14px}
+.eyebrow:before{content:"";width:30px;height:2px;background:currentColor}
+.hero{padding:clamp(34px,4.3vw,68px) 0;justify-content:space-between;gap:4%}
+.intro{flex:1}.art{width:44%;color:var(--c);position:relative;text-align:center}
+.art svg{display:block;width:100%}
+.figlabel{font-weight:400;letter-spacing:.14em;display:block;margin-top:10px}
+h1,h2,h3,p,pre,figure{margin:0}
+h1{line-height:1.24;font-size:clamp(38px,4.9vw,68px);letter-spacing:-.035em;text-wrap:balance}
+.academic h1,.academic h2{font-family:var(--serif);letter-spacing:.015em}
+h1 span{color:var(--c)}h2{font-size:clamp(24px,3vw,34px);line-height:1.36}h3{line-height:1.5;font-size:21px}
+.lead{font-size:clamp(17px,1.55vw,20px);line-height:1.85;color:var(--muted);margin:20px 0 26px;max-width:28em;text-wrap:pretty}
+.flex,.foot,.quick{flex-wrap:wrap;gap:10px 18px}
+.btn{font-weight:700;justify-content:center;gap:10px;line-height:1.45;color:white;background:var(--c);border:1px solid var(--c);min-height:48px;padding:11px 20px;border-radius:8px;transition:box-shadow .2s,transform .2s,background .2s}
+.academic .btn,.academic input{border-radius:3px}
+.btn:hover{box-shadow:0 6px 16px #0002;transform:translateY(-2px)}
+.btn:active{transform:translateY(1px)}.btn svg{width:19px;flex:none}
+.btn.alt{color:var(--c);background:#fff}.btn.alt:hover{background:var(--wash)}
+.btn.done{background:#184b39;color:white;border-color:#184b39}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--c);padding:28px 0;list-style:none;margin:0}
+.steps li{padding:0 26px;border-left:1px solid var(--line);display:flex;align-items:flex-start;gap:16px}
+.steps li:first-child{padding-left:0;border:0}.steps li:last-child{padding-right:0}
+.steps b{font:italic 34px/1.1 Georgia;color:var(--c)}
+.steps strong{display:block;margin-bottom:4px;color:var(--ink);font-size:19px}
+.steps div,.desc{color:var(--muted)}
+.block{margin:clamp(38px,5vw,72px) 0}
+.line{margin-bottom:22px;flex-wrap:wrap}
+.line .meta{margin-bottom:8px}
+.row{border-top:1px solid var(--line);padding:19px 0;display:grid;align-items:center;gap:12px;grid-template-columns:44px 1fr auto}
+.row:last-child,.fold:last-child{border-bottom:1px solid var(--line)}
+.row h3{margin-bottom:3px}.row .desc{max-width:39em}
+.row .num,.fold .num{font:italic 25px/1.3 Georgia}
+.example{padding:clamp(23px,4vw,46px);background:var(--wash);border-left:4px solid var(--c)}
+.example p{margin:12px 0;max-width:49em}
+.example .flex a,.quick a{min-height:44px;display:inline-flex;align-items:center}
+.fold{border-top:1px solid var(--line);scroll-margin-top:8px}
+summary{list-style:none;padding:22px 0;gap:22px;line-height:1.45}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:27px;color:var(--c);margin-left:auto;transition:transform .25s}
+[open]>summary::after{transform:rotate(45deg)}
+summary strong{font-size:20px}summary:hover strong,[open]>summary strong{color:var(--c)}
+summary .desc{display:block;margin-top:6px}
+.prompt{background:var(--wash);padding:20px 24px;margin:0 0 22px;border-radius:8px}
+.prompt-head{flex-wrap:wrap;gap:8px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.prompt a{display:inline-flex;align-items:center;min-height:44px;margin-top:10px}
+.foot{padding:30px 0 52px;border-top:1px solid var(--line);color:var(--muted)}
+.foot .license{flex-basis:100%;font-size:14px}
+.search{background:var(--wash);border:1px solid var(--c);color:var(--ink);padding:14px 18px;width:100%;border-radius:8px}
+.quick{margin:14px 0 20px}
+.quick button,.quick a{min-height:44px;background:transparent;border:1px solid var(--line);padding:7px 14px;color:var(--c);text-decoration:none;border-radius:7px}
+.quick button:hover,.quick a:hover{border-color:var(--c)}
+dialog{width:min(580px,90%);border:0;padding:28px;border-radius:12px}
+dialog::backdrop{background:#101414aa}textarea{width:100%;height:36vh;margin:15px 0;font:inherit}
+video,img{max-width:100%;display:block}
+@media(max-width:900px){.steps li{padding:0 14px;gap:10px}.steps b{font-size:25px}.hero{gap:2%}.art{width:40%}}
+@media(max-width:740px){
+.wrap{width:89.5%}.mast{padding:8px 0}.mast a{font-size:15px}.mast .brand{font-size:17px}.brand svg{width:32px}
+.hero{display:block;padding:32px 0 20px}.eyebrow{margin-bottom:14px;font-size:13px}.art{width:min(95%,340px);margin:18px auto 0}.academic .art{width:min(69%,260px)}.figlabel{font-size:11px;margin-top:2px}
+.lead{margin:13px 0 19px;line-height:1.7}.flex,.quick{gap:9px}.btn{padding:10px 14px}
+.steps{display:block;padding:8px 0}.steps li{padding:14px 0;border:0;gap:16px}.steps strong{font-size:18px;margin:0}.steps b{min-width:32px}.steps li+li{border-top:1px solid var(--line)}
+.row{grid-template-columns:28px 1fr}.row .btn{grid-column:2;justify-self:start}
+summary{align-items:baseline;gap:12px;padding:17px 0}summary strong{font-size:18px}summary .num{font-size:21px}
+.prompt{padding:16px}.prompt-head strong{width:100%}.foot{gap:6px 14px}.foot .license{margin-top:10px}
+}
+@media(prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+[open]>.prompt,.appear{animation:show .32s ease-out}
+@keyframes show{from{opacity:0;transform:translateY(7px)}}
+.moving{transition:transform .5s cubic-bezier(.22,1,.36,1);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.moving .float{animation:drift 4.5s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateY(-10px)}}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.steps b,.num{flex:none;white-space:nowrap}.steps div{flex:1}.studio h1{font-family:"Microsoft JhengHei",system-ui,sans-serif}
+@media(max-width:740px){.row{grid-template-columns:34px 1fr}}
+.backtop:not([hidden]){display:grid;place-items:center;position:fixed;bottom:20px;right:12px;border-radius:50%;background:var(--c);color:white;width:44px;height:44px;font-size:22px;text-decoration:none;box-shadow:0 3px 12px #0002;z-index:3}
+@media(max-width:740px){.backtop:not([hidden]){bottom:8px;right:6px}}
+
+@media(prefers-reduced-motion:no-preference){
+ .trail{stroke-dasharray:650;animation:trace 1.65s cubic-bezier(.3,.65,.4,1) both}
+ .moving:hover .trail{animation:retrace 1.25s ease-out}
+ @keyframes trace{from{stroke-dashoffset:650}}
+ @keyframes retrace{from{stroke-dashoffset:650}}
+ .typing{animation:typing 1.9s ease-in-out 2}
+ .typing:nth-last-child(2){animation-delay:.18s}
+ .typing:last-child{animation-delay:.36s}
+ @keyframes typing{0%,60%,100%{opacity:1}30%{opacity:.27;transform:translateY(-6px)}}
+}
+</style></head>
+<body class="academic" id="top"><div class="wrap">
+<nav class="mast"><a class="brand" href="https://whocare-lab.github.io/animation-lab/toolbox/"><svg viewBox="0 0 48 42" fill="currentColor" aria-hidden="true"><path d="M4 32Q7 22 21 24T44 31Q49 42 21 40T4 32M5 19Q-1 9 16 9T33 18Q32 23 17 22T5 19M20 5Q22 -3 35 2T39 10Z"/></svg>石頭哥工具箱</a><a href="https://github.com/whocare-lab/overview-reading">GitHub ↗</a></nav>
+<main><header class="hero"><div class="intro"><div class="eyebrow">論文　/　多篇綜整　·　Claude Skill</div><h1>文獻綜述整合</h1>
+<p class="lead">把多篇精讀卡整理成概念矩陣與論證大綱，找出有證據支持的研究缺口。</p><div class="flex"><a class="btn " href="https://raw.githubusercontent.com/whocare-lab/overview-reading/main/dist/lit-synthesis.zip">下載技能 ZIP <span aria-hidden="true">↗</span></a><a class="btn alt" href="#guide">使用句 <span aria-hidden="true">↓</span></a></div></div>
+<div class="art"><svg viewBox="0 0 500 350" fill="none" stroke="currentColor" aria-hidden="true">
+    <defs><pattern id="etch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(34)"><path d="M1 0V4" opacity=".65"/></pattern></defs>
+    <circle cx="250" cy="172" r="143" stroke-dasharray="2 5" opacity=".6"/>
+    <path d="M34 175H466M250 7V340" opacity=".28"/>
+    <path d="M24 175h12m-6-6v12m434-6h12m-6-6v12" />
+    <circle cx="191" cy="206" r="109.00" opacity="1" stroke-width="2"/><circle cx="191" cy="206" r="106.66" opacity="0.78" stroke-width="0.75"/><circle cx="191" cy="206" r="104.32" opacity="0.78" stroke-width="0.75"/><circle cx="191" cy="206" r="101.98" opacity="0.78" stroke-width="0.75"/><circle cx="191" cy="206" r="99.64" opacity="0.78" stroke-width="0.75"/><circle cx="191" cy="206" r="97.30" opacity="0.78" stroke-width="0.75"/><circle cx="191" cy="206" r="94.96" opacity="0.78" stroke-width="0.75"/><circle cx="191" cy="206" r="92.62" opacity="0.78" stroke-width="0.75"/><circle cx="191" cy="206" r="90.28" opacity="0.78" stroke-width="0.75"/><circle cx="191" cy="206" r="87.94" opacity="0.78" stroke-width="0.75"/><circle cx="191" cy="206" r="85.60" opacity="0.78" stroke-width="0.75"/><circle cx="191" cy="206" r="83.26" opacity="0.78" stroke-width="0.75"/><circle cx="191" cy="206" r="80.92" opacity="0.78" stroke-width="0.75"/><circle cx="191" cy="206" r="78.58" opacity="0.78" stroke-width="0.75"/><circle cx="191" cy="206" r="76.24" opacity="0.78" stroke-width="0.75"/><circle cx="191" cy="206" r="73.90" opacity="0.78" stroke-width="0.75"/><circle cx="191" cy="206" r="71.56" opacity="0.78" stroke-width="0.75"/><circle cx="191" cy="206" r="69.22" opacity="0.78" stroke-width="0.75"/><circle cx="191" cy="206" r="66.88" opacity="0.78" stroke-width="0.75"/><circle cx="191" cy="206" r="64.54" opacity="0.78" stroke-width="0.75"/><circle cx="191" cy="206" r="62.20" opacity="0.78" stroke-width="0.75"/><circle cx="191" cy="206" r="59.86" opacity="0.78" stroke-width="0.75"/><circle cx="191" cy="206" r="57.52" opacity="0.78" stroke-width="0.75"/><circle cx="191" cy="206" r="55.18" opacity="0.78" stroke-width="0.75"/><circle cx="191" cy="206" r="52.84" opacity="0.78" stroke-width="0.75"/><circle cx="191" cy="206" r="50.50" opacity="0.78" stroke-width="0.75"/><circle cx="191" cy="206" r="48.16" opacity="0.78" stroke-width="0.75"/><circle cx="191" cy="206" r="45.82" opacity="0.78" stroke-width="0.75"/><circle cx="191" cy="206" r="43.48" opacity="0.78" stroke-width="0.75"/><circle cx="191" cy="206" r="41.14" opacity="0.78" stroke-width="0.75"/><circle cx="191" cy="206" r="38.80" opacity="0.78" stroke-width="0.75"/><circle cx="191" cy="206" r="36.46" opacity="0.78" stroke-width="0.75"/><circle cx="191" cy="206" r="34.12" opacity="0.78" stroke-width="0.75"/><circle cx="309" cy="206" r="109.00" opacity="1" stroke-width="2"/><circle cx="309" cy="206" r="106.66" opacity="0.78" stroke-width="0.75"/><circle cx="309" cy="206" r="104.32" opacity="0.78" stroke-width="0.75"/><circle cx="309" cy="206" r="101.98" opacity="0.78" stroke-width="0.75"/><circle cx="309" cy="206" r="99.64" opacity="0.78" stroke-width="0.75"/><circle cx="309" cy="206" r="97.30" opacity="0.78" stroke-width="0.75"/><circle cx="309" cy="206" r="94.96" opacity="0.78" stroke-width="0.75"/><circle cx="309" cy="206" r="92.62" opacity="0.78" stroke-width="0.75"/><circle cx="309" cy="206" r="90.28" opacity="0.78" stroke-width="0.75"/><circle cx="309" cy="206" r="87.94" opacity="0.78" stroke-width="0.75"/><circle cx="309" cy="206" r="85.60" opacity="0.78" stroke-width="0.75"/><circle cx="309" cy="206" r="83.26" opacity="0.78" stroke-width="0.75"/><circle cx="309" cy="206" r="80.92" opacity="0.78" stroke-width="0.75"/><circle cx="309" cy="206" r="78.58" opacity="0.78" stroke-width="0.75"/><circle cx="309" cy="206" r="76.24" opacity="0.78" stroke-width="0.75"/><circle cx="309" cy="206" r="73.90" opacity="0.78" stroke-width="0.75"/><circle cx="309" cy="206" r="71.56" opacity="0.78" stroke-width="0.75"/><circle cx="309" cy="206" r="69.22" opacity="0.78" stroke-width="0.75"/><circle cx="309" cy="206" r="66.88" opacity="0.78" stroke-width="0.75"/><circle cx="309" cy="206" r="64.54" opacity="0.78" stroke-width="0.75"/><circle cx="309" cy="206" r="62.20" opacity="0.78" stroke-width="0.75"/><circle cx="309" cy="206" r="59.86" opacity="0.78" stroke-width="0.75"/><circle cx="309" cy="206" r="57.52" opacity="0.78" stroke-width="0.75"/><circle cx="309" cy="206" r="55.18" opacity="0.78" stroke-width="0.75"/><circle cx="309" cy="206" r="52.84" opacity="0.78" stroke-width="0.75"/><circle cx="309" cy="206" r="50.50" opacity="0.78" stroke-width="0.75"/><circle cx="309" cy="206" r="48.16" opacity="0.78" stroke-width="0.75"/><circle cx="309" cy="206" r="45.82" opacity="0.78" stroke-width="0.75"/><circle cx="309" cy="206" r="43.48" opacity="0.78" stroke-width="0.75"/><circle cx="309" cy="206" r="41.14" opacity="0.78" stroke-width="0.75"/><circle cx="309" cy="206" r="38.80" opacity="0.78" stroke-width="0.75"/><circle cx="309" cy="206" r="36.46" opacity="0.78" stroke-width="0.75"/><circle cx="309" cy="206" r="34.12" opacity="0.78" stroke-width="0.75"/><circle cx="250" cy="111" r="109.00" opacity="1" stroke-width="2"/><circle cx="250" cy="111" r="106.66" opacity="0.78" stroke-width="0.75"/><circle cx="250" cy="111" r="104.32" opacity="0.78" stroke-width="0.75"/><circle cx="250" cy="111" r="101.98" opacity="0.78" stroke-width="0.75"/><circle cx="250" cy="111" r="99.64" opacity="0.78" stroke-width="0.75"/><circle cx="250" cy="111" r="97.30" opacity="0.78" stroke-width="0.75"/><circle cx="250" cy="111" r="94.96" opacity="0.78" stroke-width="0.75"/><circle cx="250" cy="111" r="92.62" opacity="0.78" stroke-width="0.75"/><circle cx="250" cy="111" r="90.28" opacity="0.78" stroke-width="0.75"/><circle cx="250" cy="111" r="87.94" opacity="0.78" stroke-width="0.75"/><circle cx="250" cy="111" r="85.60" opacity="0.78" stroke-width="0.75"/><circle cx="250" cy="111" r="83.26" opacity="0.78" stroke-width="0.75"/><circle cx="250" cy="111" r="80.92" opacity="0.78" stroke-width="0.75"/><circle cx="250" cy="111" r="78.58" opacity="0.78" stroke-width="0.75"/><circle cx="250" cy="111" r="76.24" opacity="0.78" stroke-width="0.75"/><circle cx="250" cy="111" r="73.90" opacity="0.78" stroke-width="0.75"/><circle cx="250" cy="111" r="71.56" opacity="0.78" stroke-width="0.75"/><circle cx="250" cy="111" r="69.22" opacity="0.78" stroke-width="0.75"/><circle cx="250" cy="111" r="66.88" opacity="0.78" stroke-width="0.75"/><circle cx="250" cy="111" r="64.54" opacity="0.78" stroke-width="0.75"/><circle cx="250" cy="111" r="62.20" opacity="0.78" stroke-width="0.75"/><circle cx="250" cy="111" r="59.86" opacity="0.78" stroke-width="0.75"/><circle cx="250" cy="111" r="57.52" opacity="0.78" stroke-width="0.75"/><circle cx="250" cy="111" r="55.18" opacity="0.78" stroke-width="0.75"/><circle cx="250" cy="111" r="52.84" opacity="0.78" stroke-width="0.75"/><circle cx="250" cy="111" r="50.50" opacity="0.78" stroke-width="0.75"/><circle cx="250" cy="111" r="48.16" opacity="0.78" stroke-width="0.75"/><circle cx="250" cy="111" r="45.82" opacity="0.78" stroke-width="0.75"/><circle cx="250" cy="111" r="43.48" opacity="0.78" stroke-width="0.75"/><circle cx="250" cy="111" r="41.14" opacity="0.78" stroke-width="0.75"/><circle cx="250" cy="111" r="38.80" opacity="0.78" stroke-width="0.75"/><circle cx="250" cy="111" r="36.46" opacity="0.78" stroke-width="0.75"/><circle cx="250" cy="111" r="34.12" opacity="0.78" stroke-width="0.75"/><path d="M250 114 Q312 146 299 206 Q250 235 201 206 Q188 146 250 114Z" fill="currentColor"/><circle cx="250" cy="177" r="5" fill="white"/></svg><span class="figlabel">FIG. 02 &nbsp; / &nbsp; SYNTHESIS</span></div></header>
+<ol class="steps"><li><b>01</b><div><strong>先逐篇精讀</strong>用 <a href="https://github.com/whocare-lab/close-reading">單篇精讀技能</a> 取得精讀卡。</div></li><li><b>02</b><div><strong>安裝並上傳</strong>將 ZIP 上傳到 Skills，新對話附上精讀卡或 matrix.csv。</div></li><li><b>03</b><div><strong>提出研究問題</strong>輸入「整合這些文獻，研究問題是……」。</div></li></ol>
+<section id="guide" class="block"><div class="line"><div><div class="meta">使用句　/　CLAUDE</div><h2>先精讀，再綜整</h2></div></div><div class="row"><span class="num">01</span><div><h3>概念矩陣</h3><p class="desc">交叉比對文獻與概念，每一格附上頁碼。</p></div><div><span id="q0" hidden>建立概念矩陣</span><button aria-live="polite" class="btn alt" data-copy="q0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg>複製「建立概念矩陣」</button></div></div><div class="row"><span class="num">02</span><div><h3>論證大綱</h3><p class="desc">依主張組織段落與支持文獻，附文獻地圖與補讀建議。</p></div><div><span id="q1" hidden>整合這些文獻</span><button aria-live="polite" class="btn alt" data-copy="q1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg>複製「整合這些文獻」</button></div></div><div class="row"><span class="num">03</span><div><h3>研究缺口</h3><p class="desc">以矩陣證據說明缺少什麼、為何重要、你的研究如何補足。</p></div><div><span id="q2" hidden>整理研究缺口</span><button aria-live="polite" class="btn alt" data-copy="q2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg>複製「整理研究缺口」</button></div></div><div class="row"><span class="num">04</span><div><h3>文獻探討初稿</h3><p class="desc">提出要求後才產生，包含 APA 7 引用與參考文獻。</p></div><div><span id="q3" hidden>幫我寫文獻探討</span><button aria-live="polite" class="btn alt" data-copy="q3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg>複製「幫我寫文獻探討」</button></div></div></section><section class="block example"><h2>範例　生態系夥伴如何對齊？</h2><p>Adner（2017）與 Pidun 等人（2021）對治理的看法有何差異？兩篇文獻只足以做初步觀察，還不能對缺口下定論。引用請逐一核對，初稿請自行改寫。</p><div class="flex"><a href="https://github.com/whocare-lab/overview-reading/blob/main/examples/output/concept-matrix.md">閱讀概念矩陣 ↗</a><a href="https://github.com/whocare-lab/overview-reading/blob/main/examples/output/gap-statement.md">對照缺口陳述 ↗</a></div></section><section id="install" class="block"><div class="line"><div><div class="meta">lit-synthesis</div><h2>安裝與研究設定</h2></div></div><p>在 claude.ai 的 Skills 設定上傳 ZIP。若要對應自己的論文，先填寫 <a href="https://github.com/whocare-lab/overview-reading/blob/main/lit-synthesis/references/my-research.md">my-research.md ↗</a>，再將技能資料夾重新壓縮上傳。請勿公開未發表的受訪者資料。</p><div class="quick"><a href="https://github.com/whocare-lab/overview-reading#安裝">Claude Code 安裝說明 ↗</a></div></section></main>
+<a class="backtop" href="#top" aria-label="回頂端" hidden>↑</a>
+<footer class="foot"><a href="https://whocare-lab.github.io/animation-lab/toolbox/">← 回工具箱</a><a href="https://vocus.cc/user/@iiStone">作者　石頭哥 ↗</a><a href="#top">回頂端 ↑</a><div class="license"><a href="https://github.com/whocare-lab/overview-reading/blob/main/LICENSE">MIT License ↗</a> · © 2026 whocare-lab</div></footer>
+</div><dialog aria-label="手動複製"><strong>請選取下方文字，手動複製</strong><textarea readonly aria-label="複製內容"></textarea><form method="dialog"><button class="btn">關閉</button></form></dialog>
+<script>
+const $ = s => document.querySelector(s);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+document.addEventListener('click',async e=>{
+ const btn=e.target.closest('[data-copy]');
+ if(!btn) return;
+ const value=btn.dataset.copy==='csv'?Array.from($('#dataTable').rows,r=>Array.from(r.cells,c=>c.textContent.trim()).join(',')).join('\n'):document.getElementById(btn.dataset.copy).textContent;
+ try {await navigator.clipboard.writeText(value)}
+ catch {
+   const tmp=document.createElement('textarea');
+   tmp.style.cssText='position:fixed;top:0;left:0;opacity:0';tmp.value=value;document.body.append(tmp);tmp.select();
+   let ok=false;try{ok=document.execCommand('copy')}catch{}tmp.remove();btn.focus({preventScroll:true});
+   if(!ok){$('dialog textarea').value=value;$('dialog').showModal();$('dialog textarea').select();return}
+ }
+ btn.dataset.original??=btn.innerHTML;
+ btn.textContent='已複製';btn.classList.add('done');
+ clearTimeout(btn.timer);btn.timer=setTimeout(()=>{btn.innerHTML=btn.dataset.original;btn.classList.remove('done')},2000);
+});
+document.querySelectorAll('[data-jump]').forEach(a=>a.onclick=e=>{
+ let t=document.querySelector(a.hash);
+ t.open=true;
+ if(location.hash===a.hash)t.scrollIntoView();
+});
+function reveal(){
+ if(!location.hash)return;
+ let el=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+ if(el?.matches('details')){el.open=true;el.scrollIntoView()}
+}
+window.addEventListener('hashchange',reveal);reveal();
+const art=$('.moving');
+if(art){
+ art.addEventListener('pointermove',e=>{
+  if(reduced.matches||e.pointerType!=='mouse')return;
+  const r=art.getBoundingClientRect();
+  art.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*22+'deg');
+  art.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*16+'deg')
+ });
+ art.onpointerleave=()=>{art.style.removeProperty('--rx');art.style.removeProperty('--ry')};
+}
+const topLink=$('.backtop');
+function showTop(){topLink.hidden=window.scrollY<innerHeight}
+showTop();window.addEventListener('scroll',showTop,{passive:true});
+
+
+</script></body></html>
