@@ -165,4 +165,5 @@ function showTop(){topLink.hidden=window.scrollY<innerHeight}
 showTop();window.addEventListener('scroll',showTop,{passive:true});
 
 
-</script></body></html>
+</script><script>/* 嵌在〈枕著光飛翔〉展覽裡時，外部連結改開新分頁：GitHub 不允許被嵌入 */if(self!==top)document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&/^http/.test(a.href)&&a.host!==location.host&&!/\.zip$/.test(a.pathname)){a.target="_blank";a.rel="noopener"}},true)</script>
+</body></html>
